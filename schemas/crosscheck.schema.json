@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Crosschecked ASR row",
+  "type": "object",
+  "required": ["作品ID", "博主", "开始秒", "结束秒", "SenseVoice", "WhisperSmall", "状态"],
+  "properties": {
+    "作品ID": {"type": "string"},
+    "博主": {"type": "string"},
+    "标题": {"type": "string"},
+    "开始秒": {"type": "number", "minimum": 0},
+    "结束秒": {"type": "number", "minimum": 0},
+    "SenseVoice": {"type": "string"},
+    "WhisperSmall": {"type": "string"},
+    "画面OCR": {"type": "string"},
+    "状态": {"type": "string"}
+  }
+}

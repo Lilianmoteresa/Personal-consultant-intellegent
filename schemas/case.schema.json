@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-linked consultation case",
+  "type": "object",
+  "required": ["case_id", "video_id", "creator", "review_status", "facts", "judgments"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "video_id": {"type": "string"},
+    "creator": {"type": "string"},
+    "review_status": {"enum": ["asr_draft", "crosschecked", "human_verified", "structured", "approved_for_retrieval"]},
+    "goal": {"type": ["string", "null"]},
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["subject", "field", "raw_text", "source_kind", "evidence"],
+        "properties": {
+          "subject": {"type": "string"},
+          "field": {"type": "string"},
+          "raw_text": {"type": "string"},
+          "numeric_value": {"type": ["number", "null"]},
+          "currency": {"type": ["string", "null"]},
+          "unit": {"type": ["string", "null"]},
+          "period": {"type": ["string", "null"]},
+          "financial_basis": {"enum": ["salary", "revenue", "profit", "savings", "assets", "debt", "not_financial", "unknown"]},
+          "source_kind": {"enum": ["caller_self_report", "third_party_report", "creator_question", "creator_inference", "creator_example"]},
+          "conflict_group": {"type": ["string", "null"]},
+          "evidence": {"$ref": "#/$defs/evidence"}
+        }
+      }
+    },
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "claim_kind", "evidence"],
+        "properties": {
+          "claim": {"type": "string"},
+          "claim_kind": {"enum": ["question", "inference", "advice", "general_opinion"]},
+          "supports_fact_ids": {"type": "array", "items": {"type": "string"}},
+          "uncertainty": {"type": ["string", "null"]},
+          "evidence": {"$ref": "#/$defs/evidence"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["video_id", "start_s", "end_s", "review_status"],
+      "properties": {
+        "video_id": {"type": "string"},
+        "start_s": {"type": "number", "minimum": 0},
+        "end_s": {"type": "number", "minimum": 0},
+        "speaker": {"type": ["string", "null"]},
+        "review_status": {"enum": ["asr_draft", "crosschecked", "human_verified"]}
+      }
+    }
+  }
+}
