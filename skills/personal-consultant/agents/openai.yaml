@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal consultant"
+  short_description: "把单博主材料蒸馏为可追问、能纠正的个人咨询方法，并运行分支测试"
+  default_prompt: "使用 $personal-consultant 整理这位博主的一组真实咨询材料并编译独立方法包。"

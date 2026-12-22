@@ -24,3 +24,17 @@ secrets/
 *完整机器转录*
 *双模型逐段对照*
 *回听优先队列*
+
+# Private consulting sources and generated advisor caches
+data_private/
+*.sqlite*
+*.opus
+*.jsonl
+*.srt
+*.vtt
+*.env
+.env*
+generated/
+pack.json
+data/audio/*
+!data/audio/README.md

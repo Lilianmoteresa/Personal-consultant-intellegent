@@ -1,0 +1,4 @@
+interface:
+  display_name: "天书定位 · Personal consultant"
+  short_description: "按天书定位的案例视角，核对择偶、家庭支持和相处中的关键事实"
+  default_prompt: "使用 $consult-tianshu 帮我分析择偶选择，每次只追问一个可能改变建议的问题。"
