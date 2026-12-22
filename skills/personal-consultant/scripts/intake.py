@@ -37,16 +37,22 @@ def stage(profile,video,file):
 def custom(folder):
     meta=loads(folder/'manifest.json');url=canon(meta['profile']);name=meta['creator']
     require(re.fullmatch(r'[\w .·-]{1,60}',name),'请用简短的账号显示名')
-    cases=[];seen=set();versions=set()
+    cases=[];seen=set();versions=set();groups={};codes=set()
     for row in meta['items']:
         code=row['code']
         require(re.fullmatch('N[0-9]{2,5}',code),'新案例编号形如 N01')
+        require(code not in codes,'重复案例编号')
+        codes.add(code)
         source=loads(folder/(code+'.json'))
         require(canon(source['profile'])==url,'作者不一致')
         vid=source['video_id'];segments=source['segments']
         require(vid not in seen and sha(dump(segments)) not in versions,'重复作品或稿件')
         seen.add(vid);versions.add(sha(dump(segments)))
-        if row.get('split')=='replay':continue
+        split=row.get('split','dev')
+        require(split in ('dev','replay','retired'),'未知分区')
+        group=row.get('group',vid)
+        require(groups.setdefault(group,split)==split,'同场咨询不能跨分区')
+        if split!='dev':continue
         ev={};fields=[];links=[]
         for i,s in enumerate(segments):
             require(s['i']==i and 0<=s['start_ms']<s['end_ms'] and s['text'].strip(),'空片段或时码不合法')
@@ -55,7 +61,7 @@ def custom(folder):
             require(speaker in ('博主','咨询者','不明') and label and subject and kind and meaning,'字段或说话人缺失')
             require(0<=start<=end<len(segments),'原文位置越界')
             key=f"{source['version']}#{start}-{end}"
-            ev[key]=dict(start_ms=segments[start]['start_ms'],end_ms=segments[end]['end_ms'],text=' '.join(s['text'] for s in segments[start:end+1]))
+            ev[key]=dict(version_id=source['version'],start_ms=segments[start]['start_ms'],end_ms=segments[end]['end_ms'],text=' '.join(s['text'] for s in segments[start:end+1]))
             fields.append(dict(id=i,subject=subject,field=label,speaker=speaker,kind=kind,meaning=meaning,evidence_ids=[key]))
         require({'博主','咨询者'}<={f['speaker'] for f in fields},'不是双向咨询，单向口播请另存')
         for a,r,b in row['links']:
@@ -66,6 +72,11 @@ def custom(folder):
     cards=read_cards(folder/'policy.txt')
     pack=compile_cases(name,url,cases,cards)
     require(len(pack['methods'])==len(cards)>0,'存在无来源或跨案例越界的策略')
+    if (folder/'actions.txt').exists():
+        from decision import compile_turns
+        turns=list(compile_turns(cases,(folder/'actions.txt').read_text(encoding='utf8').splitlines(),name))
+        require(turns,'空决策记录')
+        pack['decisions']=turns
     return pack
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('mode',choices=['stage','compile']);p.add_argument('input',type=Path);p.add_argument('--profile');p.add_argument('--video');p.add_argument('--out',type=Path,required=True)
