@@ -236,7 +236,7 @@ def interview(pack,state):
     from decision import choose_probe
     extra={}
     limit=state.get('limit',3)
-    if 'signals' in state or 'clarified' in state:
+    if 'signals' in state or 'clarified' in state or 'intake' in state:
         require(pack.get('advisor')=='consult-tianshu','该作者或旧版本尚未配置澄清动作')
         probes=pack.get('probes')
         if probes is None:

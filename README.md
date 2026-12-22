@@ -5,7 +5,7 @@
 | Skill | 用途 |
 |---|---|
 | [personal-consultant](skills/personal-consultant/SKILL.md) | 整理来源、编译方法、管理分支和评测 |
-| [consult-tianshu](skills/consult-tianshu/SKILL.md) | 基于天书定位案例的独立咨询视角，8 个主题、17 个条件问题、10 种澄清动作 |
+| [consult-tianshu](skills/consult-tianshu/SKILL.md) | 基于天书定位案例的独立咨询视角，8 个主题、17 个条件问题、21 种澄清动作 |
 
 把这两个目录并列放入宿主的技能目录。可以直接试用 `$consult-tianshu 我们准备结婚，父母说能提供住房，应该要求对方也有房吗？`
 
@@ -15,7 +15,7 @@
 
 母技能保存[建构与评测全过程](skills/personal-consultant/references/learning-loop.md)、[决策字段](skills/personal-consultant/references/decisions.md)及[错误与改进记录](skills/personal-consultant/references/lessons.md)。具体博主的提问优先级、条件和语气放在各自子目录。当前只开发天书定位。
 
-本轮整理 16 条开发案例中的 24 个动作。另测 40 个片段，14 个可判定下一问目标，旧版 2/14，新版 4/14。去除一条强提示后分别为 2/13 和 3/13。小样本结果不能推断实际咨询效果。
+最近两版在 12 例新咨询上做了[三轮回放](skills/personal-consultant/references/lessons.md#第-4-轮--三轮固定信息回放)。首问目标都命中 0/12，过程通过从 10/12 到 11/12，最终方向与取舍同时一致均为 5/11。发布版随后修正了首问顺序与取舍提示，尚待新样本验证。
 
 ## 本地运行
 

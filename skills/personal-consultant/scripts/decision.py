@@ -87,6 +87,9 @@ def choose_probe(probes, state):
     lookup = {p['key']: p for p in probes}
     check(isinstance(signals, list) and isinstance(values, dict), 'invalid signals or clarified')
     check(set(signals) | set(values) <= set(lookup), 'unknown signal')
+    # Only apply the opening when explicitly classified by the host.
+    if state.get('intake') == 'profile_only' and 'preference' in lookup:
+        signals = ['preference'] + signals
     active, pending = {}, []
     for key in dict.fromkeys(signals):
         p = lookup[key]

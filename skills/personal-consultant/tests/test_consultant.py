@@ -40,7 +40,7 @@ class InterviewTest(unittest.TestCase):
 
     def test_every_probe(self):
         table = mi.loads(mi.SK.parent/'consult-tianshu/references/probes.json')
-        self.assertEqual(len({p['key'] for p in table}),10)
+        self.assertEqual(len({p['key'] for p in table}),21)
         for p in table:
             key = p['key']
             for label,text in p['branches'].items():
@@ -63,3 +63,26 @@ class InterviewTest(unittest.TestCase):
         case['evidence']['0'].update(start_ms=60,end_ms=70)
         with self.assertRaises(ValueError):
             compile_one()
+
+    def test_profile_only_and_existing_constraint(self):
+        r = mi.interview(self.pack, dict(intake='profile_only',signals=['price']))
+        self.assertEqual(r['ask']['key'],'preference')
+        r = mi.interview(self.pack, dict(signals=['price']))
+        self.assertEqual(r['ask']['key'],'price')
+
+    def test_old_misses_and_skip(self):
+        for key in 'funding stage perspective open_event specific authority contrast price owned city'.split():
+            self.assertEqual(mi.interview(self.pack,dict(signals=[key]))['ask']['key'],key)
+            self.assertIsNone(mi.interview(self.pack,dict(signals=[key],clarified={key:'跳过'}))['ask'])
+
+    def test_session_denominators(self):
+        from session_score import score
+        data={'one':dict(a='01111-0111',b='11111-1111',note='no direction',
+                         exclude={'direction':'unclear'})}
+        result=score(data)
+        self.assertEqual(result['position']['n'],0)
+        self.assertEqual(result['process']['b'],1)
+        self.assertEqual(result['first']['gained'],1)
+        data['one']['a']='0111110111'
+        with self.assertRaises(ValueError):
+            score(data)
