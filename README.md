@@ -15,7 +15,9 @@
 
 母技能保存[建构与评测全过程](skills/personal-consultant/references/learning-loop.md)、[决策字段](skills/personal-consultant/references/decisions.md)及[错误与改进记录](skills/personal-consultant/references/lessons.md)。具体博主的提问优先级、条件和语气放在各自子目录。当前只开发天书定位。
 
-最近两版在 12 例新咨询上做了[三轮回放](skills/personal-consultant/references/lessons.md#第-4-轮--三轮固定信息回放)。首问目标都命中 0/12，过程通过从 10/12 到 11/12，最终方向与取舍同时一致均为 5/11。发布版随后修正了首问顺序与取舍提示，尚待新样本验证。
+核心评测改用[按关键事实回放](skills/personal-consultant/references/inquiry.md)。关注能否主动问清并使用影响建议的依据。首问顺序只作风格参考。
+
+历史两版在 12 例新咨询上做了[三轮回放](skills/personal-consultant/references/lessons.md#第-4-轮--三轮固定信息回放)。首问目标都命中 0/12，过程通过从 10/12 到 11/12，最终方向与取舍同时一致均为 5/11。发布版随后修正了首问顺序与取舍提示，尚待新样本验证。
 
 ## 本地运行
 
