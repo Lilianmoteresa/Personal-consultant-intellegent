@@ -35,3 +35,14 @@ class InquiryTest(unittest.TestCase):
         r=trial.score(['cost'])
         self.assertEqual((r['eligible'],r['obtained'],r['used'],r['repeats']),(0,0,1,1))
         self.assertEqual((r['volunteered'],r['refused']),(1,1))
+
+    def test_context_is_not_a_target(self):
+        trial=Replay({'support':'本人承担'}, context={'location':'异地'})
+        self.assertEqual(trial.ask('location'),'异地')
+        self.assertIsNone(trial.ask('location'))
+        result=trial.score(['location','support'])
+        self.assertEqual(result['context_answers'],1)
+        self.assertEqual((result['obtained'],result['used'],result['eligible']),(0,0,1))
+        self.assertEqual(result['unsupported'],['support'])
+        with self.assertRaises(ValueError):
+            Replay({'support':'本人承担'},context={'support':'他人承担'})

@@ -17,6 +17,8 @@
 
 核心评测改用[按关键事实回放](skills/personal-consultant/references/inquiry.md)。关注能否主动问清并使用影响建议的依据。首问顺序只作风格参考。
 
+本轮主动追问回放覆盖 4 条天书留出案例和 4 条外部来访者案例。每案最多四问。原版取得 12/31 项关键事实，修订后同题回归为 13/31。天书组两版均为 8/16。见[结果、错例及限制](skills/personal-consultant/references/lessons.md)。
+
 历史两版在 12 例新咨询上做了[三轮回放](skills/personal-consultant/references/lessons.md#第-4-轮--三轮固定信息回放)。首问目标都命中 0/12，过程通过从 10/12 到 11/12，最终方向与取舍同时一致均为 5/11。发布版随后修正了首问顺序与取舍提示，尚待新样本验证。
 
 ## 本地运行

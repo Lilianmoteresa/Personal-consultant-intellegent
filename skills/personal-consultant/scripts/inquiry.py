@@ -1,8 +1,13 @@
 """Facilitator-only replay. The consultant sees just the opening and returned answers."""
 class Replay:
-    def __init__(self, required, clues=()):
+    def __init__(self, required, clues=(), context=None):
         self.required = dict(required)  # key -> evidence-backed reply, initially hidden
         self.clues = set(clues)         # subset resolving a material discrepancy
+        self.context = dict(context or {})  # answerable, not a pre-registered decision criterion
+        if self.required.keys() & self.context.keys() or any(
+                not isinstance(v, str) or not v.strip() for v in self.context.values()):
+            raise ValueError('invalid context')
+        self.answered_context = set()
         if not self.clues <= self.required.keys() or any(
                 not isinstance(v, str) or not v.strip() for v in self.required.values()):
             raise ValueError('invalid evidence')
@@ -19,6 +24,10 @@ class Replay:
             self.obtained.add(target)
             self.closed.add(target)
             status, answer = 'obtained', self.required[target]
+        elif target in self.context:
+            self.answered_context.add(target)
+            self.closed.add(target)
+            status, answer = 'context', self.context[target]
         else:
             status, answer = 'unavailable', None
         self.log.append((target, status))
@@ -45,7 +54,9 @@ class Replay:
         return dict(obtained=len(self.obtained), eligible=len(eligible),
                     clarified=len(self.obtained & self.clues), clues=len(eligible & self.clues),
                     used=len(used & available), available=len(available),
-                    unsupported=sorted(used - available), repeats=sum(s=='repeat' for _,s in self.log),
+                    context_answers=len(self.answered_context),
+                    unsupported=sorted(used - available - self.answered_context),
+                    repeats=sum(s=='repeat' for _,s in self.log),
                     unavailable=sum(s=='unavailable' for _,s in self.log),
                     volunteered=len(self.offered), refused=len(refused),
                     missed=sorted(eligible-self.obtained))
